@@ -1,0 +1,39 @@
+{
+  "name": "Demo-Lookup-HA",
+  "defaultRoute": "balanced",
+  "forwardHeaders": ["X-Correlation-ID"],
+  "routes": {
+    "firstOnly": "Demo-Lookup-A",
+    "secondOnly": "Demo-Lookup-B",
+    "balanced": { "name": "Demo-Lookup-LB", "mode": "loadbalance", "members": ["A", "B"] },
+    "preferA": { "name": "Demo-Lookup-FO-A", "mode": "failover", "members": ["A", "B"] },
+    "preferB": { "name": "Demo-Lookup-FO-B", "mode": "failover", "members": ["B", "A"] }
+  },
+  "retry": {
+    "replaySafe": true, "maxAttempts": 2,
+    "transport": ["101503"], "http": [502, 503]
+  },
+  "esb": {
+    "input":  { "itemId": "$id:string", "options": "$options:array" },
+    "output": { "data": { "value": "$value:number", "active": "$active:boolean", "provider": "$haProvider:string" } },
+    "error":  { "data": { "provider": "$haProvider:string" }, "status": { "code": "$code:string", "message": "$message:string" } },
+    "fault":  { "data": { "provider": "$haProvider:string" }, "status": { "code": "$haStatus:integer", "message": "$haReason:string" } }
+  },
+  "providers": [
+    {
+      "id": "A", "endpoint": "Demo-Lookup-A",
+      "method": "POST", "path": "/v1/lookup",
+      "input":  { "itemRef": "$id:string", "fields": "$options:array" },
+      "output": { "record": { "score": "$value:number", "enabled": "$active:boolean" } },
+      "error":  { "code": "$code:string", "description": "$message:string" }
+    },
+    {
+      "id": "B", "endpoint": "Demo-Lookup-B",
+      "method": "POST", "path": "/v2/find",
+      "successWhen": { "pointer": "/success", "equals": true },
+      "input":  { "query": { "reference": "$id:string", "include": "$options:array" }, "version": 2 },
+      "output": { "result": { "rating": "$value:number", "isActive": "$active:boolean" } },
+      "error":  { "error": { "id": "$code:string", "message": "$message:string" } }
+    }
+  ]
+}

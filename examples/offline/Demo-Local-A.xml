@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence xmlns="http://ws.apache.org/ns/synapse" name="Demo-Local-A">
+  <!-- This lookup has no side effects. Simulate an unavailable first provider. -->
+  <payloadFactory media-type="json">
+    <format>{"code":"UNAVAILABLE","description":"Try another provider"}</format>
+    <args/>
+  </payloadFactory>
+  <property name="HTTP_SC" value="503" scope="axis2"/>
+</sequence>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<api xmlns="http://ws.apache.org/ns/synapse" name="Demo-Local-API" context="/examples/generic-ha">
+  <resource methods="POST" uri-template="/lookup">
+    <inSequence>
+      <sequence key="Demo-Local-Flow"/>
+      <respond/>
+    </inSequence>
+  </resource>
+</api>

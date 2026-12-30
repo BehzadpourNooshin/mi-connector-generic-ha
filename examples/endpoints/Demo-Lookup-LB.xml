@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<endpoint xmlns="http://ws.apache.org/ns/synapse" name="Demo-Lookup-LB">
+  <loadbalance algorithm="org.apache.synapse.endpoints.algorithms.RoundRobin" failover="true">
+    <endpoint key="Demo-Lookup-A"/>
+    <endpoint key="Demo-Lookup-B"/>
+  </loadbalance>
+</endpoint>

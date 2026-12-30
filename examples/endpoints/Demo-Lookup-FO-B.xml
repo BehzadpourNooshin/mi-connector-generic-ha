@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<endpoint xmlns="http://ws.apache.org/ns/synapse" name="Demo-Lookup-FO-B">
+  <failover>
+    <endpoint key="Demo-Lookup-B"/>
+    <endpoint key="Demo-Lookup-A"/>
+  </failover>
+</endpoint>

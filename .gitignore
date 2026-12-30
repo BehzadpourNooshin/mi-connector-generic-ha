@@ -1,0 +1,10 @@
+/target/
+/dist/
+*.class
+*.log
+*.tmp
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store

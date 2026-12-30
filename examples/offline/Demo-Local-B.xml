@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence xmlns="http://ws.apache.org/ns/synapse" name="Demo-Local-B">
+  <!-- Check the request was mapped for B after the failure of A. -->
+  <filter source="json-eval($.query.reference)" regex=".+">
+    <then>
+      <payloadFactory media-type="json">
+        <format>{"success":true,"result":{"rating":4.5,"isActive":true}}</format>
+        <args/>
+      </payloadFactory>
+      <property name="HTTP_SC" value="200" scope="axis2"/>
+    </then>
+    <else>
+      <payloadFactory media-type="json">
+        <format>{"success":false,"error":{"id":"NO_ITEM","message":"Missing reference"}}</format>
+        <args/>
+      </payloadFactory>
+      <property name="HTTP_SC" value="422" scope="axis2"/>
+    </else>
+  </filter>
+</sequence>
